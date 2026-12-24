@@ -488,6 +488,13 @@
             overflow: hidden;
         }
 
+        .feature-value {
+            width: 3.5rem;
+            text-align: right;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
         .feature-bar {
             height: 100%;
             border-radius: 6px;
@@ -501,32 +508,26 @@
 
         .feature-bar.smoker {
             background: linear-gradient(90deg, #ef4444, #f97316);
-            width: 95%;
         }
 
         .feature-bar.age {
             background: linear-gradient(90deg, var(--primary), var(--accent));
-            width: 70%;
         }
 
         .feature-bar.bmi {
             background: linear-gradient(90deg, var(--primary), var(--accent));
-            width: 55%;
         }
 
         .feature-bar.children {
             background: linear-gradient(90deg, var(--accent), var(--accent-purple));
-            width: 25%;
         }
 
         .feature-bar.region {
             background: linear-gradient(90deg, var(--accent), var(--accent-purple));
-            width: 15%;
         }
 
         .feature-bar.sex {
             background: linear-gradient(90deg, #6b7280, #9ca3af);
-            width: 10%;
         }
 
         /* Dataset Info */
@@ -696,6 +697,7 @@
                     <div class="dataset-label">Missing Values</div>
                 </div>
             </div>
+            <p style="margin-top: 1rem; color: var(--text-gray); font-size: 0.9rem;">The records are simulated from US Census Bureau statistics. The dataset comes from the book Machine Learning with R by Brett Lantz.</p>
 
             <div class="card" style="margin-top: 1.5rem; overflow-x: auto;">
                 <h3>Feature Definitions</h3>
@@ -772,7 +774,7 @@
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <h4>Data Ingestion</h4>
-                        <p>Load insurance.csv dataset, split into 80% training (1,070 records) and 20% testing (268 records) using stratified sampling with random_state=42 for reproducibility.</p>
+                        <p>Load insurance.csv dataset, split into 80% training (1,070 records) and 20% testing (268 records) at random, with random_state=42 so the split is always the same.</p>
                     </div>
                 </div>
                 <div class="step-connector"></div>
@@ -805,7 +807,7 @@
                     <div class="step-number">5</div>
                     <div class="step-content">
                         <h4>Model Serialization</h4>
-                        <p>Save the best model (XGBoost) and preprocessor as .pkl files using pickle for deployment.</p>
+                        <p>Save the best model (XGBoost) and preprocessor as .pkl files using dill.</p>
                     </div>
                 </div>
             </div>
@@ -845,7 +847,7 @@
                     </div>
                     <span class="score best">0.8839</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 100%"></div>
+                        <div class="score-bar" style="width: 88.4%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -856,7 +858,7 @@
                     </div>
                     <span class="score">0.8805</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 96%"></div>
+                        <div class="score-bar" style="width: 88.0%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -867,7 +869,7 @@
                     </div>
                     <span class="score">0.8802</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 95%"></div>
+                        <div class="score-bar" style="width: 88.0%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -878,7 +880,7 @@
                     </div>
                     <span class="score">0.8774</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 93%"></div>
+                        <div class="score-bar" style="width: 87.7%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -889,7 +891,7 @@
                     </div>
                     <span class="score">0.8683</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 88%"></div>
+                        <div class="score-bar" style="width: 86.8%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -900,7 +902,7 @@
                     </div>
                     <span class="score">0.8553</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 82%"></div>
+                        <div class="score-bar" style="width: 85.5%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -911,7 +913,7 @@
                     </div>
                     <span class="score">0.8130</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 70%"></div>
+                        <div class="score-bar" style="width: 81.3%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -922,7 +924,7 @@
                     </div>
                     <span class="score">0.7833</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 60%"></div>
+                        <div class="score-bar" style="width: 78.3%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -933,7 +935,7 @@
                     </div>
                     <span class="score">0.7832</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 59%"></div>
+                        <div class="score-bar" style="width: 78.3%"></div>
                     </div>
                 </div>
                 <div class="leaderboard-row">
@@ -944,14 +946,14 @@
                     </div>
                     <span class="score">0.7812</span>
                     <div class="score-bar-container">
-                        <div class="score-bar" style="width: 58%"></div>
+                        <div class="score-bar" style="width: 78.1%"></div>
                     </div>
                 </div>
             </div>
 
             <div class="highlight-box">
                 <h4>📊 Key Observation</h4>
-                <p>Tree-based models (XGBoost, CatBoost, Gradient Boosting) significantly outperform linear models (Ridge, Lasso, Linear Regression) by ~10% R². This indicates the insurance cost data has strong non-linear relationships and feature interactions.</p>
+                <p>The best tree-based models (XGBoost, CatBoost, Gradient Boosting) reach an R² about 0.10 higher than the linear models (Ridge, Lasso, Linear Regression). This shows that the data has non-linear relationships and feature interactions.</p>
             </div>
         </section>
 
@@ -977,7 +979,7 @@
                     <ul>
                         <li><strong>Captures non-linear relationships</strong> - Age and BMI don't affect cost linearly</li>
                         <li><strong>Handles the "smoker effect"</strong> - Smokers pay 3-4x more, creating distinct groups</li>
-                        <li><strong>Detects feature interactions</strong> - Old + smoker = much higher than sum of parts</li>
+                        <li><strong>Detects feature interactions</strong> - Smoker + BMI of 30 or more = much higher than the sum of the parts</li>
                         <li><strong>Built-in regularization</strong> - L1 & L2 prevent overfitting</li>
                         <li><strong>Handles mixed data types</strong> - Works well with both categorical and numerical</li>
                     </ul>
@@ -991,7 +993,7 @@
                     </h3>
                     <ul>
                         <li><strong>Assumes linear relationships</strong> - Can only draw straight lines</li>
-                        <li><strong>Can't handle sharp jumps</strong> - Smoker vs non-smoker is a 3x jump, not gradual</li>
+                        <li><strong>Can't handle sharp jumps</strong> - Costs for smokers nearly double at a BMI of 30</li>
                         <li><strong>No interaction detection</strong> - Treats each feature independently</li>
                         <li><strong>Sensitive to outliers</strong> - High-cost smokers skew predictions</li>
                         <li><strong>Limited expressiveness</strong> - y = w1*x1 + w2*x2 + ... is too simple</li>
@@ -1004,15 +1006,15 @@
                 <p style="margin-bottom: 1rem;">The biggest factor in insurance cost is smoking status. Here's why tree-based models handle this better:</p>
                 
                 <div class="code-block">
-                    <span class="comment"># Linear Model thinks:</span><br>
-                    cost = <span class="number">5000</span> + (<span class="number">300</span> × age) + (<span class="number">10000</span> × smoker) + ...<br><br>
-                    <span class="comment"># Reality (what XGBoost captures):</span><br>
+                    <span class="comment"># One straight line fitted to everyone:</span><br>
+                    cost = <span class="number">-11677</span> + (<span class="number">260</span> × age) + (<span class="number">323</span> × bmi) + (<span class="number">23824</span> × smoker)<br><br>
+                    <span class="comment"># A separate line fitted to each group:</span><br>
                     <span class="keyword">if</span> smoker == <span class="string">"yes"</span>:<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;cost = <span class="number">20000</span> + (<span class="number">500</span> × age) + (<span class="number">800</span> × bmi)  <span class="comment"># Different formula!</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;cost = <span class="number">-22367</span> + (<span class="number">266</span> × age) + (<span class="number">1438</span> × bmi)  <span class="comment"># BMI matters a lot</span><br>
                     <span class="keyword">else</span>:<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;cost = <span class="number">2000</span> + (<span class="number">250</span> × age) + (<span class="number">300</span> × bmi)
+                    &nbsp;&nbsp;&nbsp;&nbsp;cost = <span class="number">-2294</span> + (<span class="number">267</span> × age) + (<span class="number">7</span> × bmi)  <span class="comment"># BMI barely matters</span>
                 </div>
-                <p style="margin-top: 1rem; color: var(--text-gray); font-size: 0.9rem;">XGBoost essentially learns different pricing models for smokers vs non-smokers, while linear regression tries to use one formula for everyone.</p>
+                <p style="margin-top: 1rem; color: var(--text-gray); font-size: 0.9rem;">XGBoost can learn a different pattern for smokers and non-smokers, while linear regression has to use one formula for everyone.</p>
             </div>
         </section>
 
@@ -1029,51 +1031,57 @@
 
             <div class="card">
                 <h3>Which Features Matter Most?</h3>
-                <p style="margin-bottom: 1.5rem; color: var(--text-gray);">Based on XGBoost's feature importance scores:</p>
+                <p style="margin-bottom: 1.5rem; color: var(--text-gray);">Feature importance of the trained XGBoost model:</p>
                 
                 <div class="feature-list">
                     <div class="feature-item">
                         <span class="feature-name">Smoker</span>
                         <div class="feature-bar-container">
-                            <div class="feature-bar smoker">~65% importance</div>
+                            <div class="feature-bar smoker" style="width: 83.4%"></div>
                         </div>
-                    </div>
-                    <div class="feature-item">
-                        <span class="feature-name">Age</span>
-                        <div class="feature-bar-container">
-                            <div class="feature-bar age">~15% importance</div>
-                        </div>
+                        <span class="feature-value">83.4%</span>
                     </div>
                     <div class="feature-item">
                         <span class="feature-name">BMI</span>
                         <div class="feature-bar-container">
-                            <div class="feature-bar bmi">~12% importance</div>
+                            <div class="feature-bar bmi" style="width: 9.6%"></div>
                         </div>
+                        <span class="feature-value">9.6%</span>
                     </div>
                     <div class="feature-item">
-                        <span class="feature-name">Children</span>
+                        <span class="feature-name">Age</span>
                         <div class="feature-bar-container">
-                            <div class="feature-bar children">~4% importance</div>
+                            <div class="feature-bar age" style="width: 4.2%"></div>
                         </div>
+                        <span class="feature-value">4.2%</span>
                     </div>
                     <div class="feature-item">
                         <span class="feature-name">Region</span>
                         <div class="feature-bar-container">
-                            <div class="feature-bar region">~2% importance</div>
+                            <div class="feature-bar region" style="width: 1.7%"></div>
                         </div>
+                        <span class="feature-value">1.7%</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-name">Children</span>
+                        <div class="feature-bar-container">
+                            <div class="feature-bar children" style="width: 0.8%"></div>
+                        </div>
+                        <span class="feature-value">0.8%</span>
                     </div>
                     <div class="feature-item">
                         <span class="feature-name">Sex</span>
                         <div class="feature-bar-container">
-                            <div class="feature-bar sex">~2% importance</div>
+                            <div class="feature-bar sex" style="width: 0.3%"></div>
                         </div>
+                        <span class="feature-value">0.3%</span>
                     </div>
                 </div>
             </div>
 
             <div class="highlight-box">
                 <h4>💡 Key Insight</h4>
-                <p>Smoking status alone accounts for ~65% of the prediction power. This makes biological sense: smokers have significantly higher healthcare costs due to increased risk of cancer, heart disease, and respiratory issues.</p>
+                <p>Smoking status accounts for about 83% of the total importance. On average, smokers in this dataset cost 3.8 times more than non-smokers ($32,050 against $8,434).</p>
             </div>
         </section>
 
@@ -1099,9 +1107,9 @@
                     }<br><br>
                     <span class="comment"># Best parameters found:</span><br>
                     best_params = {<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"n_estimators"</span>: <span class="number">200</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"n_estimators"</span>: <span class="number">50</span>,<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"learning_rate"</span>: <span class="number">0.1</span>,<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"max_depth"</span>: <span class="number">5</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"max_depth"</span>: <span class="number">3</span><br>
                     }
                 </div>
             </div>
@@ -1109,15 +1117,15 @@
             <div class="comparison-grid" style="margin-top: 1.5rem;">
                 <div class="card">
                     <h3>What Each Parameter Does</h3>
-                    <p><strong>n_estimators</strong>: Number of trees to build (200 = more learning capacity)</p>
-                    <p style="margin-top: 0.5rem;"><strong>learning_rate</strong>: How much each tree contributes (0.1 = balanced)</p>
-                    <p style="margin-top: 0.5rem;"><strong>max_depth</strong>: How deep each tree can grow (5 = moderate complexity)</p>
+                    <p><strong>n_estimators</strong>: Number of trees to build (50 was enough here)</p>
+                    <p style="margin-top: 0.5rem;"><strong>learning_rate</strong>: How much each tree contributes (0.1 is the middle option)</p>
+                    <p style="margin-top: 0.5rem;"><strong>max_depth</strong>: How deep each tree can grow (3 keeps the trees simple)</p>
                 </div>
                 <div class="card">
                     <h3>Cross-Validation Strategy</h3>
                     <p><strong>Method</strong>: 5-Fold Cross-Validation</p>
                     <p style="margin-top: 0.5rem;"><strong>Scoring</strong>: R² (coefficient of determination)</p>
-                    <p style="margin-top: 0.5rem;"><strong>Total fits</strong>: 3 × 3 × 3 × 5 = 135 model fits per algorithm</p>
+                    <p style="margin-top: 0.5rem;"><strong>Total fits</strong>: 3 × 3 × 3 × 5 = 135 model fits for XGBoost</p>
                 </div>
             </div>
         </section>
@@ -1141,16 +1149,12 @@
                         <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-light);">0.8839</p>
                     </div>
                     <div>
-                        <p style="color: var(--text-gray); font-size: 0.85rem;">Accuracy Interpretation</p>
-                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-light);">88.39%</p>
-                    </div>
-                    <div>
                         <p style="color: var(--text-gray); font-size: 0.85rem;">Variance Explained</p>
                         <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-light);">88.39%</p>
                     </div>
                 </div>
                 <p style="margin-top: 1rem; color: var(--text-gray);">
-                    The model explains 88.39% of the variance in insurance costs. The remaining ~12% is due to factors not captured in the dataset (medical history, lifestyle, specific health conditions, etc.).
+                    On the test set, the model explains 88.39% of the variance in insurance costs. The other 12% is not explained by the six inputs.
                 </p>
             </div>
         </section>
@@ -1158,7 +1162,7 @@
 
     
     <footer class="footer">
-        <p>Built with XGBoost, scikit-learn & Flask | Medical Insurance Cost Predictor | ML Project</p>
+        <p>Built with XGBoost, scikit-learn &amp; Flask | Medical Insurance Cost Predictor</p>
     </footer>
 </body>
 </html>

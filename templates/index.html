@@ -420,7 +420,7 @@
                 <span class="gradient-text">Insurance Cost</span>
             </h1>
             <p class="hero-description">
-                Get an instant estimate of your annual medical insurance cost using machine learning trained on real healthcare data.
+                Get an instant estimate of your annual medical insurance cost from a machine learning model built on 1,338 sample insurance records.
             </p>
             <a href="/predictdata" class="btn btn-primary">
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -435,12 +435,12 @@
     <section class="stats-section">
         <div class="stats-container">
             <div class="stat-item">
-                <div class="stat-value">87%+</div>
-                <div class="stat-label">R-Squared Accuracy</div>
+                <div class="stat-value">0.88</div>
+                <div class="stat-label">R² on Test Set</div>
             </div>
             <div class="stat-item">
                 <div class="stat-value">1,338</div>
-                <div class="stat-label">Training Records</div>
+                <div class="stat-label">Records in Dataset</div>
             </div>
             <div class="stat-item">
                 <div class="stat-value">10</div>
@@ -487,7 +487,7 @@
                     </svg>
                 </div>
                 <h3>BMI</h3>
-                <p>Higher BMI = higher insurance costs</p>
+                <p>Costs jump for smokers with a BMI of 30 or more</p>
                 <span class="impact-tag medium">HIGH IMPACT</span>
             </div>
             <div class="factor-card">
@@ -497,8 +497,8 @@
                     </svg>
                 </div>
                 <h3>Children</h3>
-                <p>More dependents = higher coverage</p>
-                <span class="impact-tag low">MODERATE</span>
+                <p>More dependents add a little to the cost</p>
+                <span class="impact-tag low">LOW IMPACT</span>
             </div>
             <div class="factor-card">
                 <div class="factor-icon">
@@ -508,8 +508,8 @@
                     </svg>
                 </div>
                 <h3>Region</h3>
-                <p>Healthcare costs vary by location</p>
-                <span class="impact-tag low">MODERATE</span>
+                <p>Small differences between regions</p>
+                <span class="impact-tag low">LOW IMPACT</span>
             </div>
             <div class="factor-card">
                 <div class="factor-icon">
@@ -540,7 +540,7 @@
 
     
     <footer class="footer">
-        <p>Built with XGBoost & Flask | Medical Insurance Cost Predictor | ML Project</p>
+        <p>Built with XGBoost &amp; Flask | Medical Insurance Cost Predictor</p>
     </footer>
 </body>
 </html>
