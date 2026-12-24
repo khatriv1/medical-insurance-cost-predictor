@@ -3,7 +3,7 @@
 An end-to-end Machine Learning project that predicts annual medical insurance costs based on personal and health information.
 
 **Best Model:** XGBoost Regressor  
-**Accuracy:** 88.39% R-squared  
+**R-squared (test set):** 0.8839  
 **Dataset:** 1,338 records  
 
 ---
@@ -372,8 +372,8 @@ Smoking status alone accounts for approximately 65% of the prediction power.
 
 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/medical-insurance-predictor.git
-cd medical-insurance-predictor
+git clone https://github.com/khatriv1/medical-insurance-cost-predictor.git
+cd medical-insurance-cost-predictor
 ```
 
 2. Create virtual environment
