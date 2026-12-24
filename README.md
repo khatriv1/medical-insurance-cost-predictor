@@ -18,6 +18,10 @@ An end-to-end Machine Learning project that predicts annual medical insurance co
 
 ![Form with an estimated annual cost](docs/screenshots/estimate.png)
 
+**Model comparison on the technical page**
+
+![Test scores of the ten models](docs/screenshots/model-comparison.png)
+
 ---
 
 ## Table of Contents
@@ -45,7 +49,7 @@ An end-to-end Machine Learning project that predicts annual medical insurance co
 - Trained 10 different regression models
 - Used GridSearchCV for hyperparameter tuning with 5-fold cross-validation
 - Selected XGBoost as the best performer
-- Deployed as a Flask web application
+- Serves the predictions through a Flask web application
 
 **Input Features:** Age, Sex, BMI, Number of Children, Smoker Status, Region
 
@@ -55,7 +59,7 @@ An end-to-end Machine Learning project that predicts annual medical insurance co
 
 ## Dataset
 
-Source: Kaggle - Medical Cost Personal Dataset
+Source: [Medical Cost Personal Dataset](https://www.kaggle.com/datasets/mirichoi0218/insurance) on Kaggle. The records are simulated from US Census Bureau statistics and come from the book Machine Learning with R by Brett Lantz.
 
 | Column | Type | Description | Range/Values |
 |--------|------|-------------|--------------|
@@ -78,7 +82,7 @@ Dataset Statistics:
 ## Project Structure
 
 ```
-medical-insurance-predictor/
+medical-insurance-cost-predictor/
 │
 ├── notebook/
 │   └── data/
@@ -86,9 +90,10 @@ medical-insurance-predictor/
 │
 ├── src/
 │   ├── components/
-│   │   ├── artifacts/
+│   │   ├── artifacts/            # created by the training run
 │   │   │   ├── model.pkl
 │   │   │   ├── preprocessor.pkl
+│   │   │   ├── data.csv
 │   │   │   ├── train.csv
 │   │   │   └── test.csv
 │   │   │
@@ -110,7 +115,10 @@ medical-insurance-predictor/
 │   ├── home.html
 │   └── technical.html
 │
+├── docs/screenshots/
+├── .ebextensions/python.config   # AWS Elastic Beanstalk settings
 ├── app.py
+├── application.py                # entry point for Elastic Beanstalk
 ├── requirements.txt
 ├── setup.py
 └── README.md
@@ -180,6 +188,10 @@ Trains 10 different regression models:
 
 Evaluates each model on the test set and selects the one with highest R-squared score. Saves the best model as model.pkl.
 
+### src/pipeline/train_pipeline.py
+
+Runs the three training steps in order: data ingestion, data transformation, model training.
+
 ### src/pipeline/predict_pipeline.py
 
 Loads the saved model.pkl and preprocessor.pkl files. Takes user input, transforms it using the preprocessor, and returns the prediction.
@@ -196,7 +208,7 @@ class CustomData:
 ### src/utils.py
 
 Helper functions:
-- save_object(): Saves Python objects as .pkl files using pickle
+- save_object(): Saves Python objects as .pkl files using dill
 - load_object(): Loads .pkl files
 - evaluate_models(): Calculates R-squared score for each model
 
@@ -214,6 +226,8 @@ Flask web application with three routes:
 - `/` : Landing page
 - `/predictdata` : Prediction form (GET shows form, POST returns prediction)
 - `/technical` : Technical details page
+
+`application.py` imports the same app so that AWS Elastic Beanstalk can start it.
 
 ---
 
@@ -296,7 +310,7 @@ Results after hyperparameter tuning (sorted by R-squared):
 | 9 | Linear Regression | 0.7832 | Linear |
 | 10 | Lasso Regression | 0.7812 | Linear (L1) |
 
-Key Observation: Tree-based models outperform linear models by approximately 10% R-squared.
+Key Observation: The best tree-based models reach an R-squared about 0.10 higher than the linear models.
 
 ---
 
@@ -306,77 +320,77 @@ Key Observation: Tree-based models outperform linear models by approximately 10%
 
 Linear models assume: `cost = w1*age + w2*bmi + w3*smoker + ...`
 
-This fails on this dataset for three reasons:
+This does not fit this dataset well, for three reasons. All numbers below are averages from the dataset.
 
 **1. Non-Linear Age Effect**
 
-The relationship between age and cost is not linear. Cost accelerates as age increases:
+Cost rises faster as age increases. For non-smokers:
 
 ```
-Age 20 -> $2,500
-Age 40 -> $7,000
-Age 60 -> $15,000
+Age 18 to 24 -> $3,841
+Age 35 to 44 -> $7,546
+Age 55 to 64 -> $14,065
 ```
 
 Linear models can only draw straight lines. XGBoost can capture curves.
 
-**2. The Smoker Effect (Sharp Jump)**
+**2. The Smoker Effect**
 
-Smokers pay 3-4x more than non-smokers. This is a multiplicative effect, not additive.
-
-```
-Non-smoker, age 30: $4,000
-Smoker, age 30: $35,000
-```
-
-Linear model tries to add a fixed amount for smoking. But the real relationship is:
+Smokers pay 3.8 times more than non-smokers on average:
 
 ```
-# What linear models do (wrong):
-cost = base + 15000 * smoker
-
-# What actually happens (XGBoost captures this):
-if smoker == yes:
-    cost = 20000 + 500*age + 800*bmi
-else:
-    cost = 2000 + 200*age + 300*bmi
+Non-smokers: $8,434
+Smokers:     $32,050
 ```
 
 **3. Feature Interactions**
 
-The smoking penalty depends on age. Older smokers pay much more than younger smokers:
+The cost of smoking depends on BMI. For smokers, the cost nearly doubles once BMI reaches 30. For non-smokers it barely changes:
+
+| | BMI below 30 | BMI 30 or more |
+|---|---|---|
+| Non-smokers | $7,977 | $8,843 |
+| Smokers | $21,363 | $41,558 |
+
+A linear model has to use one formula for everyone. Fitting a separate line to each group shows how different the two groups are:
 
 ```
-Age 25 + Smoker: +$17,000 penalty
-Age 55 + Smoker: +$33,000 penalty
+# One straight line fitted to everyone:
+cost = -11677 + 260*age + 323*bmi + 23824*smoker
+
+# A separate line fitted to each group:
+if smoker == yes:
+    cost = -22367 + 266*age + 1438*bmi
+else:
+    cost = -2294 + 267*age + 7*bmi
 ```
 
-Linear models apply the same penalty regardless of age. XGBoost detects these interactions automatically by creating different decision paths.
+XGBoost finds this by itself, because each split in a tree can follow a different path for smokers and non-smokers.
 
 ### Why XGBoost Excels
 
 1. Captures non-linear relationships through tree splits
-2. Handles sharp jumps by creating separate branches for smokers vs non-smokers
+2. Handles sharp jumps, such as the jump at BMI 30 for smokers
 3. Detects feature interactions automatically
 4. Built-in L1 and L2 regularization prevents overfitting
-5. Combines hundreds of weak trees into one strong predictor
+5. Combines many small trees (50 in the final model) into one strong predictor
 
 ---
 
 ## Feature Importance
 
-Based on XGBoost feature importance (approximate):
+Feature importance of the trained XGBoost model:
 
 ```
-smoker      ████████████████████████████████████████  ~65%
-age         ████████████                              ~15%
-bmi         █████████                                 ~12%
-children    ███                                       ~4%
-region      ██                                        ~2%
-sex         ██                                        ~2%
+smoker      █████████████████████████████████  83.4%
+bmi         ████                                9.6%
+age         ██                                  4.2%
+region      █                                   1.7%
+children                                        0.8%
+sex                                             0.3%
 ```
 
-Smoking status alone accounts for approximately 65% of the prediction power.
+Smoking status accounts for about 83% of the total importance.
 
 ---
 
@@ -405,10 +419,10 @@ pip install -r requirements.txt
 
 ### Step 1: Train the Model
 
-This will run data ingestion, transformation, and model training. It generates model.pkl and preprocessor.pkl in the artifacts folder.
+This will run data ingestion, transformation, and model training. It generates model.pkl and preprocessor.pkl in the artifacts folder. It takes a few minutes.
 
 ```bash
-python -m src.components.data_ingestion
+python -m src.pipeline.train_pipeline
 ```
 
 Expected output:
@@ -466,20 +480,22 @@ The address 127.0.0.1 means localhost (your own computer). Port 5001 is where th
 | Data Processing | pandas, numpy |
 | Web Framework | Flask |
 | Frontend | HTML, CSS |
-| Model Serialization | pickle |
+| Model Serialization | dill |
 
 ---
 
 ## Requirements
 
 ```
+Flask==2.3.3
 pandas
 numpy
+dill
 scikit-learn
 xgboost
 catboost
-flask
-dill
+seaborn
+matplotlib
 ```
 
 ---
@@ -488,10 +504,10 @@ dill
 
 | Age | Sex | BMI | Children | Smoker | Region | Predicted Cost |
 |-----|-----|-----|----------|--------|--------|----------------|
-| 25 | male | 22.5 | 0 | no | southwest | ~$3,500 |
-| 35 | female | 28.0 | 2 | no | northeast | ~$7,200 |
-| 45 | male | 30.0 | 1 | yes | southeast | ~$38,000 |
-| 55 | female | 25.0 | 0 | no | northwest | ~$12,500 |
+| 25 | male | 22.5 | 0 | no | southwest | ~$4,000 |
+| 35 | female | 28.0 | 2 | no | northeast | ~$8,700 |
+| 45 | male | 30.0 | 1 | yes | southeast | ~$28,400 |
+| 55 | female | 25.0 | 0 | no | northwest | ~$12,300 |
 
 ---
 
@@ -503,7 +519,7 @@ This project demonstrates a complete ML workflow:
 2. Preprocessing with ColumnTransformer (OneHotEncoder + StandardScaler)
 3. Hyperparameter tuning with GridSearchCV
 4. Model comparison (10 models)
-5. Best model selection (XGBoost with 88.39% R²)
-6. Flask deployment with web interface
+5. Best model selection (XGBoost, R² 0.8839)
+6. Flask web interface
 
-The key insight is that tree-based models significantly outperform linear models on this dataset because insurance pricing has non-linear relationships, sharp jumps (smoker effect), and feature interactions that linear models cannot capture.
+The key insight is that tree-based models significantly outperform linear models on this dataset because the costs have non-linear relationships, sharp jumps, and feature interactions (smoking and BMI) that linear models cannot capture.
