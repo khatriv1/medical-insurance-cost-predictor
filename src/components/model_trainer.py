@@ -2,26 +2,17 @@ import os
 import sys
 from dataclasses import dataclass
 
-from catboost import CatBoostRegressor
-from sklearn.ensemble import (
-    AdaBoostRegressor,
-    GradientBoostingRegressor,
-    RandomForestRegressor,
-)
-from sklearn.linear_model import LinearRegression, Ridge, Lasso
+from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
-from sklearn.neighbors import KNeighborsRegressor
-from sklearn.tree import DecisionTreeRegressor
-from xgboost import XGBRegressor
 
-from src.exception import CustomException
-from src.logger import logging
-from src.utlis import save_object, evaluate_models
 from src.components.hyperparameter_tuning import (
     get_base_models,
     get_hyperparameter_grids,
     tune_hyperparameters
 )
+from src.exception import CustomException
+from src.logger import logging
+from src.utils import evaluate_models, save_object
 
 @dataclass
 class ModelTrainerConfig:
@@ -95,9 +86,8 @@ class ModelTrainer:
             best_model = tuned_models[best_model_name]
 
             if best_model_score < 0.6:
-                raise CustomException("No best model found")
+                raise ValueError("No model reached an R² score of 0.6")
 
-            logging.info(f"Best found model on both training and testing dataset")
             logging.info(f"Best model: {best_model_name} with R² score: {best_model_score}")
 
             save_object(

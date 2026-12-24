@@ -1,24 +1,21 @@
-import sys
 import os
+import sys
+
 import pandas as pd
+
 from src.exception import CustomException
-from src.utlis import load_object
+from src.utils import load_object
 
 
 class PredictPipeline:
-    def __init__(self):
-        pass
-
     def predict(self, features):
         try:
             # Use same path structure as model trainer (src/components/artifacts/)
             artifacts_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'components', 'artifacts')
             model_path = os.path.join(artifacts_dir, "model.pkl")
             preprocessor_path = os.path.join(artifacts_dir, "preprocessor.pkl")
-            print("Before Loading")
             model = load_object(file_path=model_path)
             preprocessor = load_object(file_path=preprocessor_path)
-            print("After Loading")
             data_scaled = preprocessor.transform(features)
             preds = model.predict(data_scaled)
             return preds
