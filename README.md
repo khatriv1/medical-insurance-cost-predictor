@@ -8,6 +8,18 @@ An end-to-end Machine Learning project that predicts annual medical insurance co
 
 ---
 
+## Screenshots
+
+**Home page**
+
+![Home page of the web app](docs/screenshots/home.png)
+
+**Cost estimate**
+
+![Form with an estimated annual cost](docs/screenshots/estimate.png)
+
+---
+
 ## Table of Contents
 
 1. [Overview](#overview)
